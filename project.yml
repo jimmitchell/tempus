@@ -1,0 +1,60 @@
+name: Tempus
+options:
+  bundleIdPrefix: org.jimmitchell
+  deploymentTarget:
+    macOS: "13.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MACOSX_DEPLOYMENT_TARGET: "13.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  Tempus:
+    type: bundle
+    platform: macOS
+    sources:
+      - Tempus
+    dependencies:
+      - sdk: ScreenSaver.framework
+    info:
+      path: Tempus/Info.plist
+      properties:
+        CFBundleName: Tempus
+        CFBundleExecutable: $(EXECUTABLE_NAME)
+        CFBundleDisplayName: Tempus
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSPrincipalClass: TempusView
+        NSHumanReadableCopyright: ""
+    settings:
+      base:
+        PRODUCT_NAME: Tempus
+        PRODUCT_BUNDLE_IDENTIFIER: org.jimmitchell.tempus
+        WRAPPER_EXTENSION: saver
+        INSTALL_PATH: $(HOME)/Library/Screen Savers
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGN_IDENTITY: "-"
+        ENABLE_HARDENED_RUNTIME: NO
+        SKIP_INSTALL: YES
+  TempusTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - TempusTests
+      - path: Tempus/Drift.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.jimmitchell.tempus.tests
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGN_IDENTITY: "-"
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  Tempus:
+    build:
+      targets:
+        Tempus: all
+    test:
+      targets:
+        - TempusTests

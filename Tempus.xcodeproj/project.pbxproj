@@ -1,0 +1,431 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		036B2B9930E7768D11A652E6 /* ConfigureSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C9BDB6746ECBA5B856F555A /* ConfigureSheet.swift */; };
+		10AAD4998620C1E845A45405 /* ClockFace.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10227F4700D6C55820F15D22 /* ClockFace.swift */; };
+		1F08E76E707E93CC707494A7 /* TempusView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A870B07F408783A09BB23EE6 /* TempusView.swift */; };
+		5691BCA1182E47AB5161BBDA /* ScreenSaver.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F8F1CBE790BAC252225FE986 /* ScreenSaver.framework */; };
+		6800FEB89A3B7AE19F261722 /* Drift.swift in Sources */ = {isa = PBXBuildFile; fileRef = D865230456833D0B5095087A /* Drift.swift */; };
+		6BAC12A4981B30577806C548 /* ClockLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54D726BADBA7081E2BED13CD /* ClockLayout.swift */; };
+		73FF40CDA49DD7E9E6E74609 /* Drift.swift in Sources */ = {isa = PBXBuildFile; fileRef = D865230456833D0B5095087A /* Drift.swift */; };
+		D2149FE885F594ED6A6DC705 /* DriftTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C37F1644FD7C0DE3FF11306 /* DriftTests.swift */; };
+		D9FE05E93F4B3C13B24574E5 /* Preferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = C302E6244FC2D67165FBE9A2 /* Preferences.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		10227F4700D6C55820F15D22 /* ClockFace.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClockFace.swift; sourceTree = "<group>"; };
+		2C9BDB6746ECBA5B856F555A /* ConfigureSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfigureSheet.swift; sourceTree = "<group>"; };
+		3A9D594BC7860AD072722F26 /* TempusTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TempusTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		54D726BADBA7081E2BED13CD /* ClockLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClockLayout.swift; sourceTree = "<group>"; };
+		6ECBA986A24C51CC2692F94D /* Tempus.bundle */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = Tempus.bundle; sourceTree = BUILT_PRODUCTS_DIR; };
+		8C37F1644FD7C0DE3FF11306 /* DriftTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DriftTests.swift; sourceTree = "<group>"; };
+		A870B07F408783A09BB23EE6 /* TempusView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TempusView.swift; sourceTree = "<group>"; };
+		C164DF37A58D4A62B4FA06F2 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		C302E6244FC2D67165FBE9A2 /* Preferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Preferences.swift; sourceTree = "<group>"; };
+		D865230456833D0B5095087A /* Drift.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Drift.swift; sourceTree = "<group>"; };
+		F8F1CBE790BAC252225FE986 /* ScreenSaver.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ScreenSaver.framework; path = System/Library/Frameworks/ScreenSaver.framework; sourceTree = SDKROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		9FD335DDA46BA2F7559AC25C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5691BCA1182E47AB5161BBDA /* ScreenSaver.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		182404A7ED5D8CD9D06BE3C7 = {
+			isa = PBXGroup;
+			children = (
+				36F2C8A2DA981C8827569BB3 /* Tempus */,
+				A6B604C3939E39D211B41405 /* TempusTests */,
+				8FBC348A7B7819CE3FEB6859 /* Frameworks */,
+				AAAC68595F89705E819F8C7A /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		36F2C8A2DA981C8827569BB3 /* Tempus */ = {
+			isa = PBXGroup;
+			children = (
+				10227F4700D6C55820F15D22 /* ClockFace.swift */,
+				54D726BADBA7081E2BED13CD /* ClockLayout.swift */,
+				2C9BDB6746ECBA5B856F555A /* ConfigureSheet.swift */,
+				D865230456833D0B5095087A /* Drift.swift */,
+				C164DF37A58D4A62B4FA06F2 /* Info.plist */,
+				C302E6244FC2D67165FBE9A2 /* Preferences.swift */,
+				A870B07F408783A09BB23EE6 /* TempusView.swift */,
+			);
+			path = Tempus;
+			sourceTree = "<group>";
+		};
+		8FBC348A7B7819CE3FEB6859 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				F8F1CBE790BAC252225FE986 /* ScreenSaver.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		A6B604C3939E39D211B41405 /* TempusTests */ = {
+			isa = PBXGroup;
+			children = (
+				8C37F1644FD7C0DE3FF11306 /* DriftTests.swift */,
+			);
+			path = TempusTests;
+			sourceTree = "<group>";
+		};
+		AAAC68595F89705E819F8C7A /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				6ECBA986A24C51CC2692F94D /* Tempus.bundle */,
+				3A9D594BC7860AD072722F26 /* TempusTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		1A1E54561349CDD591D0DA61 /* TempusTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 50F38885874B093181BF5FCB /* Build configuration list for PBXNativeTarget "TempusTests" */;
+			buildPhases = (
+				3163DDAA8BBB7243192E1AA0 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TempusTests;
+			packageProductDependencies = (
+			);
+			productName = TempusTests;
+			productReference = 3A9D594BC7860AD072722F26 /* TempusTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		E5024801725B6C92EDAE4386 /* Tempus */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3F83B04A97AE99B4A58410CD /* Build configuration list for PBXNativeTarget "Tempus" */;
+			buildPhases = (
+				08597AD3E646E51E8C8315A7 /* Sources */,
+				9FD335DDA46BA2F7559AC25C /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Tempus;
+			packageProductDependencies = (
+			);
+			productName = Tempus;
+			productReference = 6ECBA986A24C51CC2692F94D /* Tempus.bundle */;
+			productType = "com.apple.product-type.bundle";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		14678E57740EB47750A40214 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					1A1E54561349CDD591D0DA61 = {
+						ProvisioningStyle = Manual;
+					};
+					E5024801725B6C92EDAE4386 = {
+						ProvisioningStyle = Manual;
+					};
+				};
+			};
+			buildConfigurationList = A69D1C6D034CB22557E16414 /* Build configuration list for PBXProject "Tempus" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 182404A7ED5D8CD9D06BE3C7;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = AAAC68595F89705E819F8C7A /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				E5024801725B6C92EDAE4386 /* Tempus */,
+				1A1E54561349CDD591D0DA61 /* TempusTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		08597AD3E646E51E8C8315A7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				10AAD4998620C1E845A45405 /* ClockFace.swift in Sources */,
+				6BAC12A4981B30577806C548 /* ClockLayout.swift in Sources */,
+				036B2B9930E7768D11A652E6 /* ConfigureSheet.swift in Sources */,
+				73FF40CDA49DD7E9E6E74609 /* Drift.swift in Sources */,
+				D9FE05E93F4B3C13B24574E5 /* Preferences.swift in Sources */,
+				1F08E76E707E93CC707494A7 /* TempusView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3163DDAA8BBB7243192E1AA0 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6800FEB89A3B7AE19F261722 /* Drift.swift in Sources */,
+				D2149FE885F594ED6A6DC705 /* DriftTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		065AFD83BC07FDB7FE828AFC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.jimmitchell.tempus.tests;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		0C8A3762BA868655CD314BEF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = NO;
+				INFOPLIST_FILE = Tempus/Info.plist;
+				INSTALL_PATH = "$(HOME)/Library/Screen Savers";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.jimmitchell.tempus;
+				PRODUCT_NAME = Tempus;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				WRAPPER_EXTENSION = saver;
+			};
+			name = Debug;
+		};
+		4826FDEE17AE3DE1C1B6D685 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		798C1C740C61AAA114BD9BB4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		A21B8032E5D606F0E7172A87 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.jimmitchell.tempus.tests;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		F5FEA0EA0A46A40586C81058 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = NO;
+				INFOPLIST_FILE = Tempus/Info.plist;
+				INSTALL_PATH = "$(HOME)/Library/Screen Savers";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.jimmitchell.tempus;
+				PRODUCT_NAME = Tempus;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				WRAPPER_EXTENSION = saver;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		3F83B04A97AE99B4A58410CD /* Build configuration list for PBXNativeTarget "Tempus" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0C8A3762BA868655CD314BEF /* Debug */,
+				F5FEA0EA0A46A40586C81058 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		50F38885874B093181BF5FCB /* Build configuration list for PBXNativeTarget "TempusTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				065AFD83BC07FDB7FE828AFC /* Debug */,
+				A21B8032E5D606F0E7172A87 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A69D1C6D034CB22557E16414 /* Build configuration list for PBXProject "Tempus" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4826FDEE17AE3DE1C1B6D685 /* Debug */,
+				798C1C740C61AAA114BD9BB4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 14678E57740EB47750A40214 /* Project object */;
+}
