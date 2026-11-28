@@ -10,10 +10,12 @@
 		036B2B9930E7768D11A652E6 /* ConfigureSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C9BDB6746ECBA5B856F555A /* ConfigureSheet.swift */; };
 		10AAD4998620C1E845A45405 /* ClockFace.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10227F4700D6C55820F15D22 /* ClockFace.swift */; };
 		1F08E76E707E93CC707494A7 /* TempusView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A870B07F408783A09BB23EE6 /* TempusView.swift */; };
+		4AF6E856FB9DA5CFE88886A0 /* ClockLayoutTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE3C67E11AFA25D4D49AC94E /* ClockLayoutTests.swift */; };
 		5691BCA1182E47AB5161BBDA /* ScreenSaver.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F8F1CBE790BAC252225FE986 /* ScreenSaver.framework */; };
 		6800FEB89A3B7AE19F261722 /* Drift.swift in Sources */ = {isa = PBXBuildFile; fileRef = D865230456833D0B5095087A /* Drift.swift */; };
 		6BAC12A4981B30577806C548 /* ClockLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54D726BADBA7081E2BED13CD /* ClockLayout.swift */; };
 		73FF40CDA49DD7E9E6E74609 /* Drift.swift in Sources */ = {isa = PBXBuildFile; fileRef = D865230456833D0B5095087A /* Drift.swift */; };
+		D20471FE9CF145F939A107C4 /* ClockLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54D726BADBA7081E2BED13CD /* ClockLayout.swift */; };
 		D2149FE885F594ED6A6DC705 /* DriftTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C37F1644FD7C0DE3FF11306 /* DriftTests.swift */; };
 		D9FE05E93F4B3C13B24574E5 /* Preferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = C302E6244FC2D67165FBE9A2 /* Preferences.swift */; };
 /* End PBXBuildFile section */
@@ -26,6 +28,7 @@
 		6ECBA986A24C51CC2692F94D /* Tempus.bundle */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = Tempus.bundle; sourceTree = BUILT_PRODUCTS_DIR; };
 		8C37F1644FD7C0DE3FF11306 /* DriftTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DriftTests.swift; sourceTree = "<group>"; };
 		A870B07F408783A09BB23EE6 /* TempusView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TempusView.swift; sourceTree = "<group>"; };
+		AE3C67E11AFA25D4D49AC94E /* ClockLayoutTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClockLayoutTests.swift; sourceTree = "<group>"; };
 		C164DF37A58D4A62B4FA06F2 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		C302E6244FC2D67165FBE9A2 /* Preferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Preferences.swift; sourceTree = "<group>"; };
 		D865230456833D0B5095087A /* Drift.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Drift.swift; sourceTree = "<group>"; };
@@ -79,6 +82,7 @@
 		A6B604C3939E39D211B41405 /* TempusTests */ = {
 			isa = PBXGroup;
 			children = (
+				AE3C67E11AFA25D4D49AC94E /* ClockLayoutTests.swift */,
 				8C37F1644FD7C0DE3FF11306 /* DriftTests.swift */,
 			);
 			path = TempusTests;
@@ -186,6 +190,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				D20471FE9CF145F939A107C4 /* ClockLayout.swift in Sources */,
+				4AF6E856FB9DA5CFE88886A0 /* ClockLayoutTests.swift in Sources */,
 				6800FEB89A3B7AE19F261722 /* Drift.swift in Sources */,
 				D2149FE885F594ED6A6DC705 /* DriftTests.swift in Sources */,
 			);

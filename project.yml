@@ -44,6 +44,7 @@ targets:
     sources:
       - TempusTests
       - path: Tempus/Drift.swift
+      - path: Tempus/ClockLayout.swift
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: org.jimmitchell.tempus.tests

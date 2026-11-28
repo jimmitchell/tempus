@@ -12,7 +12,7 @@ final class TempusView: ScreenSaverView {
 
     private let calendar = Calendar.autoupdatingCurrent
     private var drift: Drift?
-    private var clockLayout = ClockLayout(screens: [], size: Preferences.defaultSize)
+    private var clockLayout = ClockLayout(screens: [], size: Preferences.defaultSize, speed: Preferences.defaultSpeed)
     /// The bottom-left corner of this view in desktop coordinates.
     private var viewOrigin: CGPoint = .zero
     /// The clock's center in this view's coordinates, set on each frame.
@@ -58,7 +58,7 @@ final class TempusView: ScreenSaverView {
     /// Reads the screen layout and settings and recomputes the path.
     private func rebuild() {
         let screens = desktopScreens()
-        clockLayout = ClockLayout(screens: screens, size: Preferences.size)
+        clockLayout = ClockLayout(screens: screens, size: Preferences.size, speed: Preferences.speed)
         let now = Date()
         let anchor = calendar.startOfDay(for: now).timeIntervalSince1970
         drift = Drift.daily(screens: screens, radius: clockLayout.radius, speed: clockLayout.speed, anchor: anchor)

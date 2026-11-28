@@ -7,8 +7,10 @@ of your displays.
 - The clock crosses from one monitor to the next where they touch, and bounces
   off any edge that has no screen beyond it, so it never drifts into areas no
   display shows.
-- **Options** in System Settings has a size slider (default: one-third of your
-  shortest screen's height).
+- **Options** in System Settings has sliders for:
+  - **Clock size:** the default is one-third of your shortest screen's height.
+  - **Speed:** set in clock radii per second (the default is 0.3), so the
+    float looks the same at any clock size.
 
 ## Build and install
 
@@ -40,4 +42,4 @@ only the part of the clock that lands on its own screen.
 | `Tempus/Drift.swift` | The travel region built from screen frames, plus bounce simulation |
 | `Tempus/ClockFace.swift` | Draws the face; proportions measured from the reference image |
 | `Tempus/ClockLayout.swift` | Clock radius and speed for a set of screens |
-| `Tempus/Preferences.swift`, `ConfigureSheet.swift` | Size setting and the Options sheet |
+| `Tempus/Preferences.swift`, `ConfigureSheet.swift` | Size and speed settings, and the Options sheet |
