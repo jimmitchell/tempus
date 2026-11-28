@@ -1,73 +1,148 @@
 # Tempus
 
-A macOS screensaver: a minimalist analog clock that floats slowly across all
+A macOS screen saver: a minimalist analog clock that floats slowly across all
 of your displays.
 
-- Light ticks and hands on black, with a red second hand that sweeps smoothly.
-- The clock crosses from one monitor to the next where they touch, and bounces
-  off any edge that has no screen beyond it, so it never drifts into areas no
-  display shows.
-- **Options** in System Settings has sliders for:
-  - **Clock size:** the default is one-third of your shortest screen's height.
-  - **Speed:** set in clock radii per second (the default is 0.3), so the
-    float looks the same at any clock size.
+Light ticks and hands on black, with a red second hand that sweeps smoothly.
+With more than one display, the clock drifts from one to the next wherever
+they meet, and bounces off any edge with no screen beyond it, so it never
+disappears into an area no display shows.
 
-## Download
+![The Tempus clock face](Resources/Saver/thumbnail@2x.png)
 
-1. Download **Tempus-x.y.zip** from the
-   [latest release](https://github.com/jimmitchell/tempus/releases/latest).
-2. Unzip it and double-click **Tempus.saver**. macOS asks whether to install
-   it for you only or for all users.
-3. Choose **Tempus** in System Settings > Screen Saver, and click **Options**
-   to set the clock's size and speed.
+## Install
 
-Tempus is signed with Developer ID and notarized by Apple, and runs on macOS 13
-or later on Apple silicon and Intel Macs.
+1. Download `Tempus-<version>.zip` from the
+   [latest release](../../releases/latest) and unzip it.
+2. Double-click **Tempus.saver**. System Settings asks whether to install it
+   for you or for all users.
+3. In System Settings › Screen Saver, choose **Tempus**. Click **Options…**
+   to change it.
 
-## Build and install
+Releases are signed with a Developer ID and notarized by Apple. Tempus needs
+macOS 14 Sonoma or later and runs natively on Apple silicon and Intel Macs. To
+remove it, Control-click it in the screen saver list and choose
+**Delete "Tempus"**.
 
-Requires Xcode. `make project` also requires [XcodeGen](https://github.com/yonaskolb/XcodeGen).
+## Options
 
-```sh
-make install     # build a universal Release, copy to ~/Library/Screen Savers
-make test        # run the motion tests
-make preview     # run it full-screen on every display; any key or click quits
-make project     # regenerate Tempus.xcodeproj after editing project.yml
-make uninstall
-```
-
-Then choose **Tempus** in System Settings > Screen Saver.
-
-## Release
-
-Releases are signed and notarized on a Mac that has the Developer ID
-certificate and a notarytool keychain profile:
-
-```sh
-# Bump MARKETING_VERSION in project.yml and commit, then:
-make release NOTARY_PROFILE=<profile>   # build, sign, notarize, tag, publish
-make dist NOTARY_PROFILE=<profile>      # same, but stop before tagging and publishing
-```
-
-`scripts/release.sh` checks the signature, staples the notarization ticket,
-and uploads `Tempus-<version>.zip` to a new GitHub release.
-
-`make install` restarts `legacyScreenSaver` because macOS otherwise keeps
-running an older build it has already loaded.
-
-## How it works
-
-macOS creates a separate screensaver view for each display, and those views
-don't share state. To keep them in agreement, the clock's path is
-deterministic. Every view starts from midnight with a direction seeded from
-the date, simulates the same bounces in global desktop coordinates, and draws
-only the part of the clock that lands on its own screen.
-
-| File | Role |
+| Option | Choices |
 | --- | --- |
-| `Tempus/TempusView.swift` | The `ScreenSaverView`: timing, coordinates, drawing only what changed |
-| `Tempus/Drift.swift` | The travel region built from screen frames, plus bounce simulation |
-| `Tempus/ClockFace.swift` | Draws the face; proportions measured from the reference image |
-| `Tempus/ClockLayout.swift` | Clock radius and speed for a set of screens |
-| `Tempus/Preferences.swift`, `ConfigureSheet.swift` | Size and speed settings, and the Options sheet |
-| `Tools/preview.swift` | The `make preview` tool: hosts the screensaver full-screen on every display |
+| Clock size | From **Small** to **Large**. The default is a third of the height of your shortest display |
+| Speed | From **Slow** to **Fast**, measured in clock widths so the float looks the same at any size |
+
+## Features
+
+- **A clean face:** 60 ticks with longer marks at the hours, hour and minute
+  hands with short tails, and a thin red second hand over a red center dot,
+  drawn as vectors so it stays sharp at any size.
+- **Smooth sweep:** every hand moves continuously, paced by each display's own
+  refresh rate, including ProMotion.
+- **Across every display:** the clock floats across your whole display
+  arrangement as one desktop, crossing between displays wherever they meet.
+  Each display draws its own part of the clock, so a clock straddling two
+  displays lines up at the edge.
+- **Never lost:** where displays differ in size or are offset, the clock
+  bounces off any edge with no screen beyond it.
+- **A new path each day:** the path starts each midnight in the middle of the
+  main display and heads off in a direction chosen for that day.
+- **Gentle on displays:** only the area around the clock is redrawn each frame,
+  and the constant motion keeps any one spot from staying lit.
+
+## Building from source
+
+Needs Xcode 16 or later and [XcodeGen](https://github.com/yonaskolb/XcodeGen)
+(`brew install xcodegen`).
+
+```sh
+scripts/build.sh            # Debug build of Tempus.saver and Tempus Preview.app
+scripts/build.sh Release    # universal (Apple silicon + Intel) build
+scripts/install.sh          # build and copy Tempus.saver to ~/Library/Screen Savers
+scripts/test.sh             # run the tests
+```
+
+After reinstalling, quit and reopen System Settings so the new version loads.
+
+### Making a release
+
+```sh
+scripts/release.sh                  # universal build, Developer ID signature, notarization
+scripts/release.sh --skip-notarize  # signed only, for a quick check
+```
+
+The release goes to `build/dist/Tempus-<version>.zip` with its SHA-256.
+Notarization uses credentials saved once in the keychain:
+
+```sh
+xcrun notarytool store-credentials tempus-notary --apple-id <you@example.com> --team-id <TEAMID>
+```
+
+Set `TEMPUS_SIGNING_IDENTITY` or `TEMPUS_NOTARY_PROFILE` to use others.
+The version comes from `MARKETING_VERSION` in `project.yml`.
+
+## Preview app
+
+`Tempus Preview.app` runs the same clock in a window, which is faster for
+development than going through System Settings.
+
+| Shortcut | Action |
+| --- | --- |
+| ⌘1 | Desktop layout: every display drawn to scale, with the clock crossing between them |
+| ⌘2 | Single screen: the window is the whole world, like the preview in System Settings |
+| ⌘] | Fast forward the float 20× (on/off); the hands keep the real time |
+| ⌘P | Play on all displays, full screen, as the screen saver does. Any key or click ends it |
+| ⌘, | Options |
+| ⌃⌘F | Full screen |
+
+In desktop layout, the window title shows which display the clock is on.
+
+The app can also render a single frame to a PNG without opening a window:
+
+```sh
+preview="build/Debug/Tempus Preview.app/Contents/MacOS/Tempus Preview"
+"$preview" --snapshot face.png --time 10:08:36 --size 1280x720 --scale 2
+"$preview" --snapshot desk.png --desktop --after 41000   # your displays, 41,000 s after midnight
+"$preview" --snapshot big.png --clock-size 0.6           # a larger clock
+```
+
+`Resources/Saver/thumbnail.png` and `thumbnail@2x.png` were made this way, with
+`--size 90x58 --clock-size 0.86 --time 10:08:36` and `--scale 1` or `--scale 2`.
+
+## Project layout
+
+| Path | Contents |
+| --- | --- |
+| `project.yml` | XcodeGen spec; generates `Tempus.xcodeproj` |
+| `Sources/Shared` | Clock face, path and bounces, layout, settings, clock view, Options sheet |
+| `Resources/Saver` | Thumbnail for System Settings' screen saver list |
+| `Sources/Saver` | `ScreenSaverView` subclass |
+| `Sources/Preview` | Preview app, desktop layout view and snapshot mode |
+| `Tests` | Tests for the path, layout and settings |
+| `scripts` | Build, install, test and release scripts |
+
+### How the displays stay in step
+
+macOS gives each display its own screen saver view, and the views share
+nothing. Each one works out the same path on its own: the path is a pure
+function of the display arrangement, the settings and the wall clock, starting
+from midnight. Every view simulates the same bounces in desktop coordinates and
+draws whatever part of the clock lands on its own display.
+
+The area the clock's center may travel is the bounding box of all displays,
+shrunk by the clock's radius, minus every area no display covers, grown by the
+radius. The tests run a full day of motion on mismatched layouts and check that
+the whole clock stays on real screen area the entire time.
+
+### Notes on the macOS screen saver host
+
+Third-party screen savers run inside Apple's `legacyScreenSaver` process,
+which has long-standing bugs. Tempus works around them:
+
+- `stopAnimation()` is often not called when the screen saver ends. Tempus
+  also listens for the `com.apple.screensaver.willstop` notification and stops drawing.
+- Old view instances are never released, and each session adds more. When a
+  new instance starts on a display, older ones on that display stop drawing.
+
+## License
+
+MIT; see [LICENSE](LICENSE).

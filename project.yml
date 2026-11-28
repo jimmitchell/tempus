@@ -1,61 +1,76 @@
+# Generate Tempus.xcodeproj with `xcodegen generate` (scripts/build.sh does this for you).
 name: Tempus
 options:
   bundleIdPrefix: org.jimmitchell
   deploymentTarget:
-    macOS: "13.0"
+    macOS: "14.0"
   createIntermediateGroups: true
 settings:
   base:
     SWIFT_VERSION: "6.0"
-    MACOSX_DEPLOYMENT_TARGET: "13.0"
-    MARKETING_VERSION: "1.0"
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+    MARKETING_VERSION: "1.0.0"
     CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGN_IDENTITY: "-"
+    DEVELOPMENT_TEAM: ""
+    ENABLE_HARDENED_RUNTIME: YES
+    DEAD_CODE_STRIPPING: YES
+  configs:
+    Release:
+      ONLY_ACTIVE_ARCH: NO
+      ARCHS: "$(ARCHS_STANDARD)"
 targets:
+  # The screen saver itself (Tempus.saver).
   Tempus:
     type: bundle
     platform: macOS
     sources:
-      - Tempus
-    dependencies:
-      - sdk: ScreenSaver.framework
-    info:
-      path: Tempus/Info.plist
-      properties:
-        CFBundleName: Tempus
-        CFBundleExecutable: $(EXECUTABLE_NAME)
-        CFBundleDisplayName: Tempus
-        CFBundleShortVersionString: $(MARKETING_VERSION)
-        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
-        NSPrincipalClass: TempusView
-        NSHumanReadableCopyright: ""
+      - Sources/Shared
+      - Sources/Saver
+      # Picture shown in System Settings' screen saver list.
+      - path: Resources/Saver
+        buildPhase: resources
     settings:
       base:
         PRODUCT_NAME: Tempus
-        PRODUCT_BUNDLE_IDENTIFIER: org.jimmitchell.tempus
+        PRODUCT_BUNDLE_IDENTIFIER: org.jimmitchell.Tempus
         WRAPPER_EXTENSION: saver
-        INSTALL_PATH: $(HOME)/Library/Screen Savers
-        CODE_SIGN_STYLE: Manual
-        CODE_SIGN_IDENTITY: "-"
-        ENABLE_HARDENED_RUNTIME: NO
+        # Keep thumbnail.png and thumbnail@2x.png as separate files, as Apple's savers do.
+        COMBINE_HIDPI_IMAGES: NO
+        INFOPLIST_FILE: Sources/Saver/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
         SKIP_INSTALL: YES
+  # A small app that runs the same clock in a window, for fast iteration
+  # and command-line snapshots (see README).
+  TempusPreview:
+    type: application
+    platform: macOS
+    sources:
+      - Sources/Shared
+      - Sources/Preview
+    settings:
+      base:
+        PRODUCT_NAME: Tempus Preview
+        PRODUCT_BUNDLE_IDENTIFIER: org.jimmitchell.TempusPreview
+        INFOPLIST_FILE: Sources/Preview/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+  # Tests for the clock's path, layout and settings (scripts/test.sh).
   TempusTests:
     type: bundle.unit-test
     platform: macOS
     sources:
-      - TempusTests
-      - path: Tempus/Drift.swift
-      - path: Tempus/ClockLayout.swift
+      - Sources/Shared
+      - Tests
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: org.jimmitchell.tempus.tests
-        CODE_SIGN_STYLE: Manual
-        CODE_SIGN_IDENTITY: "-"
+        PRODUCT_BUNDLE_IDENTIFIER: org.jimmitchell.TempusTests
         GENERATE_INFOPLIST_FILE: YES
 schemes:
-  Tempus:
+  TempusTests:
     build:
       targets:
-        Tempus: all
+        TempusTests: [test]
     test:
       targets:
         - TempusTests
