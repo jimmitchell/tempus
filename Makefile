@@ -3,7 +3,7 @@ PRODUCT := $(BUILD_DIR)/Build/Products/Release/Tempus.saver
 INSTALL_DIR := $(HOME)/Library/Screen Savers
 PREVIEW := $(BUILD_DIR)/tempus-preview
 
-.PHONY: project build test preview install uninstall clean
+.PHONY: project build test preview install uninstall dist release clean
 
 # Regenerate Tempus.xcodeproj from project.yml (needs XcodeGen).
 project:
@@ -29,6 +29,16 @@ install: build
 	cp -R "$(PRODUCT)" "$(INSTALL_DIR)/"
 	@killall legacyScreenSaver 2>/dev/null || true
 	@echo "Installed. Choose Tempus in System Settings > Screen Saver."
+
+# Signed, notarized build in build/dist, without publishing.
+# Needs NOTARY_PROFILE=<your notarytool profile>.
+dist:
+	PUBLISH=0 scripts/release.sh
+
+# Build, notarize, tag, and publish a GitHub release for the version in
+# project.yml. Needs NOTARY_PROFILE=<your notarytool profile>.
+release:
+	scripts/release.sh
 
 uninstall:
 	rm -rf "$(INSTALL_DIR)/Tempus.saver"

@@ -12,6 +12,18 @@ of your displays.
   - **Speed:** set in clock radii per second (the default is 0.3), so the
     float looks the same at any clock size.
 
+## Download
+
+1. Download **Tempus-x.y.zip** from the
+   [latest release](https://github.com/jimmitchell/tempus/releases/latest).
+2. Unzip it and double-click **Tempus.saver**. macOS asks whether to install
+   it for you only or for all users.
+3. Choose **Tempus** in System Settings > Screen Saver, and click **Options**
+   to set the clock's size and speed.
+
+Tempus is signed with Developer ID and notarized by Apple, and runs on macOS 13
+or later on Apple silicon and Intel Macs.
+
 ## Build and install
 
 Requires Xcode. `make project` also requires [XcodeGen](https://github.com/yonaskolb/XcodeGen).
@@ -25,6 +37,20 @@ make uninstall
 ```
 
 Then choose **Tempus** in System Settings > Screen Saver.
+
+## Release
+
+Releases are signed and notarized on a Mac that has the Developer ID
+certificate and a notarytool keychain profile:
+
+```sh
+# Bump MARKETING_VERSION in project.yml and commit, then:
+make release NOTARY_PROFILE=<profile>   # build, sign, notarize, tag, publish
+make dist NOTARY_PROFILE=<profile>      # same, but stop before tagging and publishing
+```
+
+`scripts/release.sh` checks the signature, staples the notarization ticket,
+and uploads `Tempus-<version>.zip` to a new GitHub release.
 
 `make install` restarts `legacyScreenSaver` because macOS otherwise keeps
 running an older build it has already loaded.
