@@ -1,8 +1,9 @@
 BUILD_DIR := build
 PRODUCT := $(BUILD_DIR)/Build/Products/Release/Tempus.saver
 INSTALL_DIR := $(HOME)/Library/Screen Savers
+PREVIEW := $(BUILD_DIR)/tempus-preview
 
-.PHONY: project build test install uninstall clean
+.PHONY: project build test preview install uninstall clean
 
 # Regenerate Tempus.xcodeproj from project.yml (needs XcodeGen).
 project:
@@ -14,6 +15,11 @@ build:
 
 test:
 	xcodebuild -project Tempus.xcodeproj -scheme Tempus -derivedDataPath $(BUILD_DIR) test | tail -n 20
+
+# Run the screensaver full-screen on every display. Any key or click quits.
+preview: build
+	swiftc -swift-version 6 -O Tools/preview.swift -o $(PREVIEW)
+	$(PREVIEW) "$(PRODUCT)"
 
 # Copy into ~/Library/Screen Savers and restart the host process so macOS
 # loads the new build instead of a cached one.

@@ -19,6 +19,7 @@ Requires Xcode. `make project` also requires [XcodeGen](https://github.com/yonas
 ```sh
 make install     # build a universal Release, copy to ~/Library/Screen Savers
 make test        # run the motion tests
+make preview     # run it full-screen on every display; any key or click quits
 make project     # regenerate Tempus.xcodeproj after editing project.yml
 make uninstall
 ```
@@ -43,3 +44,4 @@ only the part of the clock that lands on its own screen.
 | `Tempus/ClockFace.swift` | Draws the face; proportions measured from the reference image |
 | `Tempus/ClockLayout.swift` | Clock radius and speed for a set of screens |
 | `Tempus/Preferences.swift`, `ConfigureSheet.swift` | Size and speed settings, and the Options sheet |
+| `Tools/preview.swift` | The `make preview` tool: hosts the screensaver full-screen on every display |
