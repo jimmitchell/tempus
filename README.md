@@ -71,14 +71,40 @@ scripts/release.sh --skip-notarize  # signed only, for a quick check
 ```
 
 The release goes to `build/dist/Tempus-<version>.zip` with its SHA-256.
-Notarization uses credentials saved once in the keychain:
-
-```sh
-xcrun notarytool store-credentials tempus-notary --apple-id <you@example.com> --team-id <TEAMID>
-```
-
-Set `TEMPUS_SIGNING_IDENTITY` or `TEMPUS_NOTARY_PROFILE` to use others.
 The version comes from `MARKETING_VERSION` in `project.yml`.
+
+#### Signing and notarization setup
+
+Releases need two things on the Mac that builds them, set up once:
+
+1. **A Developer ID Application certificate** in your login keychain. Create
+   it at [developer.apple.com](https://developer.apple.com/account/resources/certificates/list)
+   or in Xcode › Settings › Accounts › Manage Certificates. Check it with:
+
+   ```sh
+   security find-identity -v -p codesigning | grep "Developer ID Application"
+   ```
+
+2. **A `tempus-notary` keychain profile** for Apple's notary service. Create an
+   app-specific password at [account.apple.com](https://account.apple.com) ›
+   Sign-In and Security › App-Specific Passwords, then run this in Terminal
+   (it prompts for the password):
+
+   ```sh
+   xcrun notarytool store-credentials tempus-notary --apple-id <you@example.com> --team-id <TEAMID>
+   ```
+
+   `notarytool` checks the credentials with Apple before saving them. To
+   confirm the profile works later:
+
+   ```sh
+   xcrun notarytool history --keychain-profile tempus-notary
+   ```
+
+The credentials live only in your keychain. Nothing in this repository holds
+them, and `scripts/release.sh` refers to the profile by name only. Set
+`TEMPUS_SIGNING_IDENTITY` or `TEMPUS_NOTARY_PROFILE` to use a different
+certificate or profile.
 
 ## Preview app
 
