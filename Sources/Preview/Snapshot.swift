@@ -6,6 +6,7 @@ import UniformTypeIdentifiers
 enum Snapshot {
     static let usage = """
         usage: "Tempus Preview" --snapshot out.png [--time HH:MM[:SS]] [--size WxH] [--scale n]
+                                [--style analog|digital] [--ampm]
                                 [--clock-size fraction] [--speed radii-per-second]
                                 [--desktop [--after seconds-since-midnight]]
         """
@@ -46,6 +47,14 @@ enum Snapshot {
         let scale = max(1, Double(value("--scale") ?? "1") ?? 1)
 
         var settings = TempusSettings()
+        if let text = value("--style") {
+            guard let style = ClockStyle(rawValue: text) else {
+                print("--style must be analog or digital")
+                return 1
+            }
+            settings.style = style
+        }
+        settings.usesAMPM = arguments.contains("--ampm")
         if let text = value("--clock-size"), let fraction = Double(text) { settings.size = fraction }
         if let text = value("--speed"), let speed = Double(text) { settings.speed = speed }
 
@@ -58,7 +67,6 @@ enum Snapshot {
         ) else { return 1 }
         ctx.scaleBy(x: scale, y: scale)
         let bounds = CGRect(origin: .zero, size: size)
-        let angles = ClockFace.Angles(date: date, calendar: calendar)
 
         if arguments.contains("--desktop") {
             // This Mac's display arrangement, with the clock where today's
@@ -73,13 +81,15 @@ enum Snapshot {
             var motion = ClockMotion(screens: screens, settings: settings, time: time, calendar: calendar)
             let center = motion.center(at: time)
             DesktopView.render(in: ctx, bounds: bounds, screens: screens, center: center,
-                               radius: motion.layout.radius, angles: angles)
-            print(String(format: "Clock center: (%.1f, %.1f), radius %.1f", center.x, center.y, motion.layout.radius))
+                               layout: motion.layout, date: date, calendar: calendar)
+            let half = motion.layout.halfSize
+            print(String(format: "Clock center: (%.1f, %.1f), size %.1f×%.1f",
+                         center.x, center.y, 2 * half.width, 2 * half.height))
         } else {
             ctx.setFillColor(.black)
             ctx.fill(bounds)
-            let layout = ClockLayout(screens: [bounds], size: settings.size, speed: settings.speed)
-            ClockFace.draw(in: ctx, center: CGPoint(x: bounds.midX, y: bounds.midY), radius: layout.radius, angles: angles)
+            let layout = ClockLayout(screens: [bounds], settings: settings)
+            layout.draw(in: ctx, center: CGPoint(x: bounds.midX, y: bounds.midY), date: date, calendar: calendar)
         }
 
         guard let image = ctx.makeImage(),

@@ -1,13 +1,13 @@
 import CoreGraphics
 import Foundation
 
-/// Draws the clock face: 60 ticks, hour and minute hands with short tails,
+/// Draws the analog clock: 60 ticks, hour and minute hands with short tails,
 /// and a thin red second hand over a red center dot.
 ///
 /// Proportions were measured from the reference image and are expressed as
 /// fractions of the outer tick radius. The colors are inverted from the
 /// reference (light ink on black) so the face sits gently on a dark screen.
-enum ClockFace {
+enum AnalogFace {
     static let ink = CGColor(srgbRed: 0.93, green: 0.93, blue: 0.93, alpha: 1)
     static let accent = CGColor(srgbRed: 0.78, green: 0.09, blue: 0.18, alpha: 1)
 

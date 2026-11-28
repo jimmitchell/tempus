@@ -13,26 +13,29 @@
 		14E62F52BBA1A370C0170F28 /* DriftTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C39A1C3DEE9DD30E1FEAC9E5 /* DriftTests.swift */; };
 		2E1B155C3D7171E8A6EDD5E9 /* ClockMotion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C6FA95088D43F1026419112 /* ClockMotion.swift */; };
 		30C8C16ED0768858169F1DAA /* Settings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FFC9EB80D9771E7187AE594 /* Settings.swift */; };
+		3BBB593209847FEF13D0CFA3 /* DigitalFace.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74C26EC18A98EFD931C35D36 /* DigitalFace.swift */; };
 		3E3AEB1D79D0D79D406972FC /* thumbnail@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = AECA9D8F585FEC69207EF57F /* thumbnail@2x.png */; };
+		3E88DD268006134E9477C65B /* DigitalFace.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74C26EC18A98EFD931C35D36 /* DigitalFace.swift */; };
 		4CF8CE8503687B195FABEFA5 /* ClockLayoutTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A4372597C7802F60385E27E /* ClockLayoutTests.swift */; };
 		4EA2222C89E55BF876AB63F0 /* ConfigureSheetController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3B31C9A5ED9926BDD80CA6D /* ConfigureSheetController.swift */; };
 		578899EDD80A3250087376CB /* ClockView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D261F18F8691A2E95E4C0EA9 /* ClockView.swift */; };
 		7585A7CD54CEA4D272934CA6 /* ClockLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 395590A0D6B7A4538F584FB1 /* ClockLayout.swift */; };
 		766D4A0E5B8F5E8FC6E757CC /* ClockMotion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C6FA95088D43F1026419112 /* ClockMotion.swift */; };
 		79910E1ACF473A896D9AF1EB /* ConfigureSheetController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3B31C9A5ED9926BDD80CA6D /* ConfigureSheetController.swift */; };
-		7BF57D944FE3246020AC5B9B /* ClockFace.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20FE05FE86AF4E09802690F3 /* ClockFace.swift */; };
-		81048BFE0F74BABB3EF23423 /* ClockFace.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20FE05FE86AF4E09802690F3 /* ClockFace.swift */; };
+		8890D694F78ABBE6D4EA6271 /* DigitalFace.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74C26EC18A98EFD931C35D36 /* DigitalFace.swift */; };
 		8CA0538E10483980B322EC04 /* Drift.swift in Sources */ = {isa = PBXBuildFile; fileRef = EACB10E710AF0A2C083F10BB /* Drift.swift */; };
 		A1783C6E0711D376A41B6231 /* ClockView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D261F18F8691A2E95E4C0EA9 /* ClockView.swift */; };
 		A2B7AA8F32285A6E5F87E58D /* Settings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FFC9EB80D9771E7187AE594 /* Settings.swift */; };
 		AD3435CF1AFE848C0F285A74 /* SettingsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 485F5CBECDB0B52F2AC63565 /* SettingsTests.swift */; };
+		B172D703C40B890E01AF22FE /* AnalogFace.swift in Sources */ = {isa = PBXBuildFile; fileRef = 602AF63F4B160692EA8D26A5 /* AnalogFace.swift */; };
+		C273D1EA959C4440A1BD089F /* AnalogFace.swift in Sources */ = {isa = PBXBuildFile; fileRef = 602AF63F4B160692EA8D26A5 /* AnalogFace.swift */; };
 		C5C707C0A1FF76499A8448CD /* DesktopView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9868B61C4B66D604F2F7B2DE /* DesktopView.swift */; };
 		CA8106E78CF71848501FCF47 /* Snapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE75019F0AB9FEB69251425A /* Snapshot.swift */; };
 		D9CDBE7F83538658736BC7A2 /* PreviewApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A18B80CD2CF2D78258D0C3B /* PreviewApp.swift */; };
 		DD63BD09BCA89367672CD841 /* TempusSaverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6ACCCFC2014AAF0B6281E86A /* TempusSaverView.swift */; };
 		EE3AC047EEF06634DFA739CD /* ClockLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 395590A0D6B7A4538F584FB1 /* ClockLayout.swift */; };
+		F1CA1AC70EA47089771D3663 /* AnalogFace.swift in Sources */ = {isa = PBXBuildFile; fileRef = 602AF63F4B160692EA8D26A5 /* AnalogFace.swift */; };
 		F32BDEFF99F52D92DC6972E0 /* Drift.swift in Sources */ = {isa = PBXBuildFile; fileRef = EACB10E710AF0A2C083F10BB /* Drift.swift */; };
-		F3DE06D1389282C69334BA67 /* ClockFace.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20FE05FE86AF4E09802690F3 /* ClockFace.swift */; };
 		F7CD074C241669F4ACEC2E18 /* thumbnail.png in Resources */ = {isa = PBXBuildFile; fileRef = 3ADA8FCBB22A744F8F8AC7BC /* thumbnail.png */; };
 		F91733D9DC56592B99CBD2B6 /* ClockView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D261F18F8691A2E95E4C0EA9 /* ClockView.swift */; };
 		FA13098ED9037D3D6D34E1A3 /* ConfigureSheetController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3B31C9A5ED9926BDD80CA6D /* ConfigureSheetController.swift */; };
@@ -43,17 +46,18 @@
 		0FFC9EB80D9771E7187AE594 /* Settings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Settings.swift; sourceTree = "<group>"; };
 		1A4372597C7802F60385E27E /* ClockLayoutTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClockLayoutTests.swift; sourceTree = "<group>"; };
 		1A71C95B31698A01BDC258FF /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
-		20FE05FE86AF4E09802690F3 /* ClockFace.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClockFace.swift; sourceTree = "<group>"; };
 		395590A0D6B7A4538F584FB1 /* ClockLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClockLayout.swift; sourceTree = "<group>"; };
 		3A9D594BC7860AD072722F26 /* TempusTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TempusTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		3ADA8FCBB22A744F8F8AC7BC /* thumbnail.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = thumbnail.png; sourceTree = "<group>"; };
 		485F5CBECDB0B52F2AC63565 /* SettingsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsTests.swift; sourceTree = "<group>"; };
 		4C6FA95088D43F1026419112 /* ClockMotion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClockMotion.swift; sourceTree = "<group>"; };
 		546B56189F142073C3AFFB0A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		602AF63F4B160692EA8D26A5 /* AnalogFace.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalogFace.swift; sourceTree = "<group>"; };
 		61E43A4859EA4E66AFAEF67C /* TempusPreview.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TempusPreview.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		6A18B80CD2CF2D78258D0C3B /* PreviewApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewApp.swift; sourceTree = "<group>"; };
 		6ACCCFC2014AAF0B6281E86A /* TempusSaverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TempusSaverView.swift; sourceTree = "<group>"; };
 		6ECBA986A24C51CC2692F94D /* Tempus.bundle */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = Tempus.bundle; sourceTree = BUILT_PRODUCTS_DIR; };
+		74C26EC18A98EFD931C35D36 /* DigitalFace.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DigitalFace.swift; sourceTree = "<group>"; };
 		9868B61C4B66D604F2F7B2DE /* DesktopView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesktopView.swift; sourceTree = "<group>"; };
 		AECA9D8F585FEC69207EF57F /* thumbnail@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "thumbnail@2x.png"; sourceTree = "<group>"; };
 		C39A1C3DEE9DD30E1FEAC9E5 /* DriftTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DriftTests.swift; sourceTree = "<group>"; };
@@ -88,11 +92,12 @@
 		316A54C019859731AF42A5A7 /* Shared */ = {
 			isa = PBXGroup;
 			children = (
-				20FE05FE86AF4E09802690F3 /* ClockFace.swift */,
+				602AF63F4B160692EA8D26A5 /* AnalogFace.swift */,
 				395590A0D6B7A4538F584FB1 /* ClockLayout.swift */,
 				4C6FA95088D43F1026419112 /* ClockMotion.swift */,
 				D261F18F8691A2E95E4C0EA9 /* ClockView.swift */,
 				F3B31C9A5ED9926BDD80CA6D /* ConfigureSheetController.swift */,
+				74C26EC18A98EFD931C35D36 /* DigitalFace.swift */,
 				EACB10E710AF0A2C083F10BB /* Drift.swift */,
 				0FFC9EB80D9771E7187AE594 /* Settings.swift */,
 			);
@@ -271,11 +276,12 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				81048BFE0F74BABB3EF23423 /* ClockFace.swift in Sources */,
+				F1CA1AC70EA47089771D3663 /* AnalogFace.swift in Sources */,
 				140D0038E529478822BAF74B /* ClockLayout.swift in Sources */,
 				766D4A0E5B8F5E8FC6E757CC /* ClockMotion.swift in Sources */,
 				578899EDD80A3250087376CB /* ClockView.swift in Sources */,
 				4EA2222C89E55BF876AB63F0 /* ConfigureSheetController.swift in Sources */,
+				3E88DD268006134E9477C65B /* DigitalFace.swift in Sources */,
 				0FBB39E9722C4F09663872CF /* Drift.swift in Sources */,
 				30C8C16ED0768858169F1DAA /* Settings.swift in Sources */,
 				DD63BD09BCA89367672CD841 /* TempusSaverView.swift in Sources */,
@@ -286,12 +292,13 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				7BF57D944FE3246020AC5B9B /* ClockFace.swift in Sources */,
+				C273D1EA959C4440A1BD089F /* AnalogFace.swift in Sources */,
 				7585A7CD54CEA4D272934CA6 /* ClockLayout.swift in Sources */,
 				00D5E622B9EEAC93DC01A9E6 /* ClockMotion.swift in Sources */,
 				F91733D9DC56592B99CBD2B6 /* ClockView.swift in Sources */,
 				79910E1ACF473A896D9AF1EB /* ConfigureSheetController.swift in Sources */,
 				C5C707C0A1FF76499A8448CD /* DesktopView.swift in Sources */,
+				3BBB593209847FEF13D0CFA3 /* DigitalFace.swift in Sources */,
 				F32BDEFF99F52D92DC6972E0 /* Drift.swift in Sources */,
 				D9CDBE7F83538658736BC7A2 /* PreviewApp.swift in Sources */,
 				FBBB15237FFE878EF2BBAACE /* Settings.swift in Sources */,
@@ -303,12 +310,13 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				F3DE06D1389282C69334BA67 /* ClockFace.swift in Sources */,
+				B172D703C40B890E01AF22FE /* AnalogFace.swift in Sources */,
 				EE3AC047EEF06634DFA739CD /* ClockLayout.swift in Sources */,
 				4CF8CE8503687B195FABEFA5 /* ClockLayoutTests.swift in Sources */,
 				2E1B155C3D7171E8A6EDD5E9 /* ClockMotion.swift in Sources */,
 				A1783C6E0711D376A41B6231 /* ClockView.swift in Sources */,
 				FA13098ED9037D3D6D34E1A3 /* ConfigureSheetController.swift in Sources */,
+				8890D694F78ABBE6D4EA6271 /* DigitalFace.swift in Sources */,
 				8CA0538E10483980B322EC04 /* Drift.swift in Sources */,
 				14E62F52BBA1A370C0170F28 /* DriftTests.swift in Sources */,
 				A2B7AA8F32285A6E5F87E58D /* Settings.swift in Sources */,

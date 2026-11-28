@@ -12,6 +12,8 @@ private func scratchDefaults() -> UserDefaults {
 func settingsRoundTrip() {
     let defaults = scratchDefaults()
     var settings = TempusSettings()
+    settings.style = .digital
+    settings.usesAMPM = true
     settings.size = 0.5
     settings.speed = 0.7
     settings.save(to: defaults)
@@ -21,6 +23,13 @@ func settingsRoundTrip() {
 @Test
 func missingSettingsUseDefaults() {
     #expect(TempusSettings(defaults: scratchDefaults()) == TempusSettings())
+}
+
+@Test
+func unknownStyleFallsBackToAnalog() {
+    let defaults = scratchDefaults()
+    defaults.set("sundial", forKey: "style")
+    #expect(TempusSettings(defaults: defaults).style == .analog)
 }
 
 @Test

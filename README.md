@@ -1,9 +1,10 @@
 # Tempus
 
-A macOS screen saver: a minimalist analog clock that floats slowly across all
-of your displays.
+A macOS screen saver: a minimalist analog or digital clock that floats slowly
+across all of your displays.
 
 Light ticks and hands on black, with a red second hand that sweeps smoothly.
+Or a digital clock in Helvetica Light, with the seconds in red.
 With more than one display, the clock drifts from one to the next wherever
 they meet, and bounces off any edge with no screen beyond it, so it never
 disappears into an area no display shows.
@@ -28,7 +29,9 @@ remove it, Control-click it in the screen saver list and choose
 
 | Option | Choices |
 | --- | --- |
-| Clock size | From **Small** to **Large**. The default is a third of the height of your shortest display |
+| Style | **Analog** (the default) or **Digital** |
+| Use AM/PM | Digital clock only. On: 12-hour time with AM or PM, such as 9:41:07 PM. Off: 24-hour time, such as 21:41:07 |
+| Clock size | From **Small** to **Large**. The analog clock defaults to a third of the height of your shortest display, and the digital clock is sized to match |
 | Speed | From **Slow** to **Fast**, measured in clock widths so the float looks the same at any size |
 
 ## Features
@@ -38,6 +41,10 @@ remove it, Control-click it in the screen saver list and choose
   drawn as vectors so it stays sharp at any size.
 - **Smooth sweep:** every hand moves continuously, paced by each display's own
   refresh rate, including ProMotion.
+- **A digital option:** hours, minutes and seconds in Helvetica Light, with
+  the seconds in the same red as the second hand. The colons are raised to sit
+  centered on the digits, and the clock keeps the same width as the time
+  changes, so it bounces at the same edges all day.
 - **Across every display:** the clock floats across your whole display
   arrangement as one desktop, crossing between displays wherever they meet.
   Each display draws its own part of the clock, so a clock straddling two
@@ -129,6 +136,7 @@ preview="build/Debug/Tempus Preview.app/Contents/MacOS/Tempus Preview"
 "$preview" --snapshot face.png --time 10:08:36 --size 1280x720 --scale 2
 "$preview" --snapshot desk.png --desktop --after 41000   # your displays, 41,000 s after midnight
 "$preview" --snapshot big.png --clock-size 0.6           # a larger clock
+"$preview" --snapshot digital.png --style digital --ampm --time 21:41:07
 ```
 
 `Resources/Saver/thumbnail.png` and `thumbnail@2x.png` were made this way, with
@@ -139,11 +147,11 @@ preview="build/Debug/Tempus Preview.app/Contents/MacOS/Tempus Preview"
 | Path | Contents |
 | --- | --- |
 | `project.yml` | XcodeGen spec; generates `Tempus.xcodeproj` |
-| `Sources/Shared` | Clock face, path and bounces, layout, settings, clock view, Options sheet |
+| `Sources/Shared` | Analog and digital faces, path and bounces, layout, settings, clock view, Options sheet |
 | `Resources/Saver` | Thumbnail for System Settings' screen saver list |
 | `Sources/Saver` | `ScreenSaverView` subclass |
 | `Sources/Preview` | Preview app, desktop layout view and snapshot mode |
-| `Tests` | Tests for the path, layout and settings |
+| `Tests` | Tests for the path, layout, digital time and settings |
 | `scripts` | Build, install, test and release scripts |
 
 ### How the displays stay in step
@@ -155,9 +163,10 @@ from midnight. Every view simulates the same bounces in desktop coordinates and
 draws whatever part of the clock lands on its own display.
 
 The area the clock's center may travel is the bounding box of all displays,
-shrunk by the clock's radius, minus every area no display covers, grown by the
-radius. The tests run a full day of motion on mismatched layouts and check that
-the whole clock stays on real screen area the entire time.
+shrunk by half the clock's width and height, minus every area no display
+covers, grown by the same amount. The tests run a full day of motion on
+mismatched layouts, for both the round analog clock and the wide digital one,
+and check that the whole clock stays on real screen area the entire time.
 
 ### Notes on the macOS screen saver host
 

@@ -3,27 +3,28 @@ import CoreGraphics
 // Motion of the clock across the desktop.
 //
 // Everything here is pure and deterministic: given the same screen layout,
-// radius, speed, and anchor time, every instance computes exactly the same
+// clock size, speed, and anchor time, every instance computes exactly the same
 // path. macOS creates one screensaver view per display, so this is what keeps
 // the views in agreement about where the clock is. Each view simulates the
 // path on its own and draws whatever part of the clock falls on its screen.
 
 /// The area the clock's center may occupy, in global desktop coordinates.
 ///
-/// The clock's bounding square must always lie on real screen area. That
-/// leaves the bounding box of all screens, inset by the radius, minus every
-/// "dead" area no screen covers, grown by the radius. The result is a
-/// rectilinear region the center bounces around in.
+/// The clock's bounding box must always lie on real screen area. That leaves
+/// the bounding box of all screens, inset by half the clock's size, minus
+/// every "dead" area no screen covers, grown by half the clock's size. The
+/// result is a rectilinear region the center bounces around in.
 struct TravelRegion: Equatable, Sendable {
     /// Where the center may go if the screens formed one full rectangle.
     let bounds: CGRect
     /// Open rectangles the center must never enter.
     let obstacles: [CGRect]
 
-    init(screens: [CGRect], radius: CGFloat) {
+    /// - Parameter halfSize: Half the clock's width and height.
+    init(screens: [CGRect], halfSize: CGSize) {
         let screens = screens.filter { !$0.isEmpty }
         let box = screens.reduce(CGRect.null) { $0.union($1) }
-        bounds = box.insetBy(dx: radius, dy: radius)
+        bounds = box.insetBy(dx: halfSize.width, dy: halfSize.height)
 
         // Split the bounding box into a grid along every screen edge. Each
         // cell is either fully covered by a screen or fully uncovered.
@@ -35,7 +36,7 @@ struct TravelRegion: Equatable, Sendable {
                 let cell = CGRect(x: xs[i], y: ys[j], width: xs[i + 1] - xs[i], height: ys[j + 1] - ys[j])
                 let mid = CGPoint(x: cell.midX, y: cell.midY)
                 if !screens.contains(where: { $0.contains(mid) }) {
-                    blocked.append(cell.insetBy(dx: -radius, dy: -radius))
+                    blocked.append(cell.insetBy(dx: -halfSize.width, dy: -halfSize.height))
                 }
             }
         }
@@ -175,8 +176,8 @@ extension Drift {
     /// an angle picked from the anchor, so each day has its own path. Every
     /// screensaver instance simulates forward from the same anchor, which is
     /// how they agree without talking to each other.
-    static func daily(screens: [CGRect], radius: CGFloat, speed: CGFloat, anchor: Double) -> Drift {
-        let region = TravelRegion(screens: screens, radius: radius)
+    static func daily(screens: [CGRect], halfSize: CGSize, speed: CGFloat, anchor: Double) -> Drift {
+        let region = TravelRegion(screens: screens, halfSize: halfSize)
 
         var rng = SplitMix64(seed: UInt64(bitPattern: Int64(anchor.rounded())))
         // Stay between 25° and 65° off the axes: flatter paths look sluggish.

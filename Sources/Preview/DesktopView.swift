@@ -21,7 +21,7 @@ final class DesktopView: NSView {
     private var motion: ClockMotion?
     private var playback = Playback(now: Date().timeIntervalSince1970)
     private var displayLink: CADisplayLink?
-    private var angles = ClockFace.Angles(date: Date(), calendar: .autoupdatingCurrent)
+    private var date = Date()
 
     override init(frame: NSRect) {
         super.init(frame: frame)
@@ -64,20 +64,20 @@ final class DesktopView: NSView {
         let date = Date(timeIntervalSinceNow: link.targetTimestamp - CACurrentMediaTime())
         desktopCenter = motion.center(at: playback.pathTime(at: date.timeIntervalSince1970))
         self.motion = motion
-        angles = ClockFace.Angles(date: date, calendar: calendar)
+        self.date = date
         needsDisplay = true
     }
 
     override func draw(_ dirtyRect: NSRect) {
         guard let ctx = NSGraphicsContext.current?.cgContext else { return }
         Self.render(in: ctx, bounds: bounds, screens: motion?.screens ?? [], center: desktopCenter,
-                    radius: motion?.layout.radius ?? 0, angles: angles)
+                    layout: motion?.layout, date: date, calendar: calendar)
     }
 
     /// Draws `screens` (in desktop coordinates) scaled to fit `bounds`, with
     /// the clock among them. Areas no screen covers are gray.
     static func render(in ctx: CGContext, bounds: CGRect, screens: [CGRect], center: CGPoint?,
-                       radius: CGFloat, angles: ClockFace.Angles) {
+                       layout: ClockLayout?, date: Date, calendar: Calendar) {
         ctx.setFillColor(CGColor(gray: 0.16, alpha: 1))
         ctx.fill(bounds)
         let box = screens.reduce(CGRect.null) { $0.union($1) }
@@ -94,10 +94,10 @@ final class DesktopView: NSView {
         ctx.setFillColor(.black)
         ctx.fill(screens)
 
-        if let center {
+        if let center, let layout {
             ctx.saveGState()
             ctx.clip(to: screens)
-            ClockFace.draw(in: ctx, center: center, radius: radius, angles: angles)
+            layout.draw(in: ctx, center: center, date: date, calendar: calendar)
             ctx.restoreGState()
         }
 

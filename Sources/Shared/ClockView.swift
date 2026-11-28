@@ -34,7 +34,8 @@ final class ClockView: NSView {
     private var displayLink: CADisplayLink?
     /// The clock's center in this view's coordinates.
     private var center: CGPoint?
-    private var angles = ClockFace.Angles(date: Date(), calendar: .autoupdatingCurrent)
+    /// The time the clock shows in the latest frame.
+    private var date = Date()
     private var drawnRect: CGRect?
 
     init(frame: NSRect, spansDisplays: Bool) {
@@ -106,14 +107,14 @@ final class ClockView: NSView {
 
         let origin = viewOrigin()
         let newCenter = CGPoint(x: position.x - origin.x, y: position.y - origin.y)
-        angles = ClockFace.Angles(date: date, calendar: calendar)
+        self.date = date
         center = newCenter
 
         // Redraw only where the clock was and where it is now.
         if let drawnRect {
             setNeedsDisplay(drawnRect)
         }
-        let rect = ClockFace.bounds(center: newCenter, radius: motion.layout.radius)
+        let rect = motion.layout.bounds(center: newCenter)
         if rect.intersects(bounds) {
             setNeedsDisplay(rect)
             drawnRect = rect
@@ -125,10 +126,10 @@ final class ClockView: NSView {
     override func draw(_ dirtyRect: NSRect) {
         NSColor.black.setFill()
         dirtyRect.fill()
-        guard let center, let radius = motion?.layout.radius,
+        guard let center, let layout = motion?.layout,
               let ctx = NSGraphicsContext.current?.cgContext,
-              ClockFace.bounds(center: center, radius: radius).intersects(dirtyRect) else { return }
-        ClockFace.draw(in: ctx, center: center, radius: radius, angles: angles)
+              layout.bounds(center: center).intersects(dirtyRect) else { return }
+        layout.draw(in: ctx, center: center, date: date, calendar: calendar)
     }
 
     // MARK: Coordinates

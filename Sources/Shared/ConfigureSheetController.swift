@@ -8,6 +8,8 @@ final class ConfigureSheetController: NSObject {
     private var settings: TempusSettings
     private let onSave: (TempusSettings) -> Void
 
+    private let stylePopUp = NSPopUpButton()
+    private let ampmCheckbox = NSButton(checkboxWithTitle: "Use AM/PM", target: nil, action: nil)
     private let sizeSlider = NSSlider()
     private let speedSlider = NSSlider()
 
@@ -15,7 +17,7 @@ final class ConfigureSheetController: NSObject {
         self.settings = settings
         self.onSave = onSave
         window = NSWindow(
-            contentRect: NSRect(x: 0, y: 0, width: 440, height: 180),
+            contentRect: NSRect(x: 0, y: 0, width: 440, height: 210),
             styleMask: [.titled],
             backing: .buffered,
             defer: true
@@ -25,6 +27,19 @@ final class ConfigureSheetController: NSObject {
     }
 
     private func buildContent() {
+        for style in ClockStyle.allCases {
+            stylePopUp.addItem(withTitle: Self.title(for: style))
+            stylePopUp.lastItem?.representedObject = style.rawValue
+        }
+        stylePopUp.selectItem(at: ClockStyle.allCases.firstIndex(of: settings.style) ?? 0)
+        stylePopUp.target = self
+        stylePopUp.action = #selector(styleChanged(_:))
+        stylePopUp.toolTip = "Show an analog clock with hands, or a digital clock"
+
+        ampmCheckbox.state = settings.usesAMPM ? .on : .off
+        ampmCheckbox.toolTip = "Show 12-hour time with AM or PM. When off, the digital clock shows 24-hour time"
+        updateAMPMCheckbox()
+
         configure(sizeSlider, value: settings.size, range: TempusSettings.sizeRange,
                   toolTip: "How large the clock is compared with your shortest screen")
         configure(speedSlider, value: settings.speed, range: TempusSettings.speedRange,
@@ -33,6 +48,8 @@ final class ConfigureSheetController: NSObject {
         // Label, low-end caption, slider, high-end caption. Separate caption
         // columns keep both sliders the same length.
         let grid = NSGridView(views: [
+            [label("Style:"), stylePopUp, NSGridCell.emptyContentView, NSGridCell.emptyContentView],
+            [NSGridCell.emptyContentView, ampmCheckbox, NSGridCell.emptyContentView, NSGridCell.emptyContentView],
             [label("Clock size:"), caption("Small"), sizeSlider, caption("Large")],
             [label("Speed:"), caption("Slow"), speedSlider, caption("Fast")],
         ])
@@ -42,6 +59,14 @@ final class ConfigureSheetController: NSObject {
         grid.rowAlignment = .firstBaseline
         grid.columnSpacing = 8
         grid.rowSpacing = 12
+        // The style menu and checkbox span the slider columns, starting at
+        // the left edge of the captions.
+        for row in 0...1 {
+            grid.mergeCells(inHorizontalRange: NSRange(location: 1, length: 3), verticalRange: NSRange(location: row, length: 1))
+            grid.cell(atColumnIndex: 1, rowIndex: row).xPlacement = .leading
+        }
+        // Set the style choices apart from the sliders.
+        grid.row(at: 1).bottomPadding = 8
 
         let version = Bundle(for: Self.self).infoDictionary?["CFBundleShortVersionString"] as? String ?? ""
         let credit = NSTextField(labelWithString: "Tempus \(version)")
@@ -99,7 +124,29 @@ final class ConfigureSheetController: NSObject {
         return field
     }
 
+    private static func title(for style: ClockStyle) -> String {
+        switch style {
+        case .analog: "Analog"
+        case .digital: "Digital"
+        }
+    }
+
+    private var selectedStyle: ClockStyle {
+        (stylePopUp.selectedItem?.representedObject as? String).flatMap(ClockStyle.init(rawValue:)) ?? .analog
+    }
+
+    /// AM/PM applies only to the digital clock.
+    private func updateAMPMCheckbox() {
+        ampmCheckbox.isEnabled = selectedStyle == .digital
+    }
+
+    @objc private func styleChanged(_ sender: Any?) {
+        updateAMPMCheckbox()
+    }
+
     @objc private func save(_ sender: Any?) {
+        settings.style = selectedStyle
+        settings.usesAMPM = ampmCheckbox.state == .on
         settings.size = sizeSlider.doubleValue
         settings.speed = speedSlider.doubleValue
         onSave(settings)

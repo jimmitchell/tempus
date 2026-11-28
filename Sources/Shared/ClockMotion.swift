@@ -14,7 +14,7 @@ struct ClockMotion {
     init(screens: [CGRect], settings: TempusSettings, time: Double, calendar: Calendar = .autoupdatingCurrent) {
         self.screens = screens
         self.calendar = calendar
-        layout = ClockLayout(screens: screens, size: settings.size, speed: settings.speed)
+        layout = ClockLayout(screens: screens, settings: settings)
         drift = Self.dailyDrift(screens: screens, layout: layout, time: time, calendar: calendar)
     }
 
@@ -29,7 +29,7 @@ struct ClockMotion {
 
     private static func dailyDrift(screens: [CGRect], layout: ClockLayout, time: Double, calendar: Calendar) -> Drift {
         let midnight = calendar.startOfDay(for: Date(timeIntervalSince1970: time)).timeIntervalSince1970
-        return Drift.daily(screens: screens, radius: layout.radius, speed: layout.speed, anchor: midnight)
+        return Drift.daily(screens: screens, halfSize: layout.halfSize, speed: layout.speed, anchor: midnight)
     }
 }
 
