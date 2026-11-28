@@ -9,8 +9,9 @@ import Foundation
 /// reference (light ink on black) so the face sits gently on a dark screen.
 enum AnalogFace {
     static let ink = CGColor(srgbRed: 0.93, green: 0.93, blue: 0.93, alpha: 1)
-    /// #ED6434, for the second hand and center dot, and the digital seconds.
-    static let accent = CGColor(srgbRed: 237 / 255, green: 100 / 255, blue: 52 / 255, alpha: 1)
+    /// Swiss Red (#E30613), for the second hand and center dot, and the
+    /// digital seconds.
+    static let accent = CGColor(srgbRed: 227 / 255, green: 6 / 255, blue: 19 / 255, alpha: 1)
 
     // Ticks
     static let hourTickInner: CGFloat = 0.86

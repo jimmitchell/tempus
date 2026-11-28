@@ -3,9 +3,9 @@
 A macOS screen saver: a minimalist analog or digital clock that floats slowly
 across all of your displays.
 
-Light ticks and hands on black, with an orange second hand that sweeps
+Light ticks and hands on black, with a Swiss Red second hand that sweeps
 smoothly. Or a digital clock in Helvetica Light, Regular or Bold, with the
-seconds in orange.
+seconds in Swiss Red.
 With more than one display, the clock drifts from one to the next wherever
 they meet, and bounces off any edge with no screen beyond it, so it never
 disappears into an area no display shows.
@@ -51,12 +51,12 @@ while it's running.
 ## Features
 
 - **A clean face:** 60 ticks with longer marks at the hours, hour and minute
-  hands with short tails, and a thin orange (#ED6434) second hand over an
-  orange center dot, drawn as vectors so it stays sharp at any size.
+  hands with short tails, and a thin Swiss Red (#E30613) second hand over a
+  matching center dot, drawn as vectors so it stays sharp at any size.
 - **Smooth sweep:** every hand moves continuously, paced by each display's own
   refresh rate, including ProMotion.
 - **A digital option:** hours, minutes and seconds in Helvetica Light,
-  Regular or Bold, with the seconds in the same orange as the second hand. The colons are raised to sit
+  Regular or Bold, with the seconds in the same Swiss Red as the second hand. The colons are raised to sit
   centered on the digits, and the clock keeps the same width as the time
   changes, so it bounces at the same edges all day.
 - **Across every display:** the clock floats across your whole display
