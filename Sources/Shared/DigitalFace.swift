@@ -2,14 +2,12 @@ import CoreGraphics
 import CoreText
 import Foundation
 
-/// Draws the digital clock: the time in Helvetica Light, in the analog
-/// clock's light ink, with the seconds in its red.
+/// Draws the digital clock: the time in Helvetica Light, Regular or Bold, in
+/// the analog clock's light ink, with the seconds in its accent color.
 ///
 /// The clock's box fits the widest time it can show, so its size never
 /// changes and every display computes the same path for it.
 enum DigitalFace {
-    static let fontName = "Helvetica-Light"
-
     /// Font size as a fraction of the diameter the analog clock has at the
     /// same size setting.
     static let relativeFontSize: CGFloat = 0.4
@@ -41,8 +39,8 @@ enum DigitalFace {
 
     /// The clock's width and height at `fontSize`: wide enough for the
     /// widest time, and as tall as the digits.
-    static func size(fontSize: CGFloat, usesAMPM: Bool) -> CGSize {
-        let font = font(size: fontSize)
+    static func size(fontSize: CGFloat, weight: DigitalWeight, usesAMPM: Bool) -> CGSize {
+        let font = font(weight, size: fontSize)
         // Helvetica's digits all have the same width, so any digits will do.
         let widest = usesAMPM ? ["00:00:00 AM", "00:00:00 PM"] : ["00:00:00"]
         let width = widest.map { width(of: $0, font: font) }.max() ?? 0
@@ -56,8 +54,8 @@ enum DigitalFace {
                       width: 2 * (halfSize.width + pad), height: 2 * (halfSize.height + pad))
     }
 
-    static func draw(in ctx: CGContext, center: CGPoint, fontSize: CGFloat, time: Time) {
-        let font = font(size: fontSize)
+    static func draw(in ctx: CGContext, center: CGPoint, fontSize: CGFloat, weight: DigitalWeight, time: Time) {
+        let font = font(weight, size: fontSize)
         let ink = AnalogFace.ink
         let accent = AnalogFace.accent
         let pieces = time.hoursAndMinutes.split(separator: ":", omittingEmptySubsequences: false).map(String.init)
@@ -93,8 +91,8 @@ enum DigitalFace {
 
     // MARK: Text
 
-    private static func font(size: CGFloat) -> CTFont {
-        CTFontCreateWithName(fontName as CFString, size, nil)
+    private static func font(_ weight: DigitalWeight, size: CGFloat) -> CTFont {
+        CTFontCreateWithName(weight.fontName as CFString, size, nil)
     }
 
     private static func line(_ text: String, font: CTFont, color: CGColor) -> CTLine {

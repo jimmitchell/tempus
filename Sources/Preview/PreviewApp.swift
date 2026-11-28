@@ -8,7 +8,7 @@ import AppKit
 /// Snapshot mode (no window), for checking frames from the command line:
 ///
 ///     "Tempus Preview" --snapshot out.png [--time 10:08:36] [--size 1280x720] [--scale 2]
-///                      [--style digital [--ampm]] [--clock-size 0.33]
+///                      [--style digital [--weight bold] [--ampm]] [--clock-size 0.33]
 ///                      [--desktop [--after seconds-since-midnight]]
 @main
 @MainActor

@@ -5,7 +5,7 @@ import Foundation
 struct ClockLayout: Equatable {
     enum Face: Equatable {
         case analog(radius: CGFloat)
-        case digital(fontSize: CGFloat, usesAMPM: Bool)
+        case digital(fontSize: CGFloat, weight: DigitalWeight, usesAMPM: Bool)
     }
 
     var face: Face
@@ -37,7 +37,7 @@ struct ClockLayout: Equatable {
 
         case .digital:
             // Measure at a large size, since text metrics scale linearly.
-            let perPoint = DigitalFace.size(fontSize: 100, usesAMPM: settings.usesAMPM)
+            let perPoint = DigitalFace.size(fontSize: 100, weight: settings.digitalWeight, usesAMPM: settings.usesAMPM)
             let perPointWidth = perPoint.width / 100
             let perPointHeight = perPoint.height / 100
             var fontSize = DigitalFace.relativeFontSize * size * shortestHeight
@@ -45,7 +45,7 @@ struct ClockLayout: Equatable {
             if perPointWidth > 0 { fontSize = min(fontSize, shortestWidth * 0.9 / perPointWidth) }
             if perPointHeight > 0 { fontSize = min(fontSize, shortestHeight * 0.9 / perPointHeight) }
             fontSize = max(fontSize, 1)
-            face = .digital(fontSize: fontSize, usesAMPM: settings.usesAMPM)
+            face = .digital(fontSize: fontSize, weight: settings.digitalWeight, usesAMPM: settings.usesAMPM)
             halfSize = CGSize(width: perPointWidth * fontSize / 2, height: perPointHeight * fontSize / 2)
             // The radius an analog clock of the same size would have.
             let radius = fontSize / DigitalFace.relativeFontSize / 2
@@ -58,7 +58,7 @@ struct ClockLayout: Equatable {
         switch face {
         case .analog(let radius):
             AnalogFace.bounds(center: center, radius: radius)
-        case .digital(let fontSize, _):
+        case .digital(let fontSize, _, _):
             DigitalFace.bounds(center: center, halfSize: halfSize, fontSize: fontSize)
         }
     }
@@ -69,8 +69,8 @@ struct ClockLayout: Equatable {
         case .analog(let radius):
             AnalogFace.draw(in: ctx, center: center, radius: radius,
                             angles: AnalogFace.Angles(date: date, calendar: calendar))
-        case .digital(let fontSize, let usesAMPM):
-            DigitalFace.draw(in: ctx, center: center, fontSize: fontSize,
+        case .digital(let fontSize, let weight, let usesAMPM):
+            DigitalFace.draw(in: ctx, center: center, fontSize: fontSize, weight: weight,
                              time: DigitalFace.Time(date: date, calendar: calendar, usesAMPM: usesAMPM))
         }
     }

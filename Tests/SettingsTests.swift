@@ -14,6 +14,7 @@ func settingsRoundTrip() {
     var settings = TempusSettings()
     settings.style = .digital
     settings.usesAMPM = true
+    settings.digitalWeight = .bold
     settings.size = 0.5
     settings.speed = 0.7
     settings.save(to: defaults)
@@ -29,7 +30,9 @@ func missingSettingsUseDefaults() {
 func unknownStyleFallsBackToAnalog() {
     let defaults = scratchDefaults()
     defaults.set("sundial", forKey: "style")
+    defaults.set("heavy", forKey: "digitalWeight")
     #expect(TempusSettings(defaults: defaults).style == .analog)
+    #expect(TempusSettings(defaults: defaults).digitalWeight == .light)
 }
 
 @Test

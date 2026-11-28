@@ -3,8 +3,9 @@
 A macOS screen saver: a minimalist analog or digital clock that floats slowly
 across all of your displays.
 
-Light ticks and hands on black, with a red second hand that sweeps smoothly.
-Or a digital clock in Helvetica Light, with the seconds in red.
+Light ticks and hands on black, with an orange second hand that sweeps
+smoothly. Or a digital clock in Helvetica Light, Regular or Bold, with the
+seconds in orange.
 With more than one display, the clock drifts from one to the next wherever
 they meet, and bounces off any edge with no screen beyond it, so it never
 disappears into an area no display shows.
@@ -30,6 +31,7 @@ remove it, Control-click it in the screen saver list and choose
 | Option | Choices |
 | --- | --- |
 | Style | **Analog** (the default) or **Digital** |
+| Weight | Digital clock only. **Light** (the default), **Regular** or **Bold** Helvetica |
 | Use AM/PM | Digital clock only. On: 12-hour time with AM or PM, such as 9:41:07 PM. Off: 24-hour time, such as 21:41:07 |
 | Clock size | From **Small** to **Large**. The analog clock defaults to a third of the height of your shortest display, and the digital clock is sized to match |
 | Speed | From **Slow** to **Fast**, measured in clock widths so the float looks the same at any size |
@@ -37,12 +39,12 @@ remove it, Control-click it in the screen saver list and choose
 ## Features
 
 - **A clean face:** 60 ticks with longer marks at the hours, hour and minute
-  hands with short tails, and a thin red second hand over a red center dot,
-  drawn as vectors so it stays sharp at any size.
+  hands with short tails, and a thin orange (#ED6434) second hand over an
+  orange center dot, drawn as vectors so it stays sharp at any size.
 - **Smooth sweep:** every hand moves continuously, paced by each display's own
   refresh rate, including ProMotion.
-- **A digital option:** hours, minutes and seconds in Helvetica Light, with
-  the seconds in the same red as the second hand. The colons are raised to sit
+- **A digital option:** hours, minutes and seconds in Helvetica Light,
+  Regular or Bold, with the seconds in the same orange as the second hand. The colons are raised to sit
   centered on the digits, and the clock keeps the same width as the time
   changes, so it bounces at the same edges all day.
 - **Across every display:** the clock floats across your whole display
@@ -136,7 +138,7 @@ preview="build/Debug/Tempus Preview.app/Contents/MacOS/Tempus Preview"
 "$preview" --snapshot face.png --time 10:08:36 --size 1280x720 --scale 2
 "$preview" --snapshot desk.png --desktop --after 41000   # your displays, 41,000 s after midnight
 "$preview" --snapshot big.png --clock-size 0.6           # a larger clock
-"$preview" --snapshot digital.png --style digital --ampm --time 21:41:07
+"$preview" --snapshot digital.png --style digital --weight bold --ampm --time 21:41:07
 ```
 
 `Resources/Saver/thumbnail.png` and `thumbnail@2x.png` were made this way, with

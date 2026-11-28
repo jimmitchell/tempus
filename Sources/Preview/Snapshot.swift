@@ -6,7 +6,7 @@ import UniformTypeIdentifiers
 enum Snapshot {
     static let usage = """
         usage: "Tempus Preview" --snapshot out.png [--time HH:MM[:SS]] [--size WxH] [--scale n]
-                                [--style analog|digital] [--ampm]
+                                [--style analog|digital] [--weight light|regular|bold] [--ampm]
                                 [--clock-size fraction] [--speed radii-per-second]
                                 [--desktop [--after seconds-since-midnight]]
         """
@@ -53,6 +53,13 @@ enum Snapshot {
                 return 1
             }
             settings.style = style
+        }
+        if let text = value("--weight") {
+            guard let weight = DigitalWeight(rawValue: text) else {
+                print("--weight must be light, regular or bold")
+                return 1
+            }
+            settings.digitalWeight = weight
         }
         settings.usesAMPM = arguments.contains("--ampm")
         if let text = value("--clock-size"), let fraction = Double(text) { settings.size = fraction }

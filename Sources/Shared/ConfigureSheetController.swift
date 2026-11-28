@@ -9,6 +9,8 @@ final class ConfigureSheetController: NSObject {
     private let onSave: (TempusSettings) -> Void
 
     private let stylePopUp = NSPopUpButton()
+    private let weightLabel = NSTextField(labelWithString: "Weight:")
+    private let weightPopUp = NSPopUpButton()
     private let ampmCheckbox = NSButton(checkboxWithTitle: "Use AM/PM", target: nil, action: nil)
     private let sizeSlider = NSSlider()
     private let speedSlider = NSSlider()
@@ -17,7 +19,7 @@ final class ConfigureSheetController: NSObject {
         self.settings = settings
         self.onSave = onSave
         window = NSWindow(
-            contentRect: NSRect(x: 0, y: 0, width: 440, height: 210),
+            contentRect: NSRect(x: 0, y: 0, width: 440, height: 250),
             styleMask: [.titled],
             backing: .buffered,
             defer: true
@@ -36,9 +38,17 @@ final class ConfigureSheetController: NSObject {
         stylePopUp.action = #selector(styleChanged(_:))
         stylePopUp.toolTip = "Show an analog clock with hands, or a digital clock"
 
+        for weight in DigitalWeight.allCases {
+            weightPopUp.addItem(withTitle: Self.title(for: weight))
+            weightPopUp.lastItem?.representedObject = weight.rawValue
+        }
+        weightPopUp.selectItem(at: DigitalWeight.allCases.firstIndex(of: settings.digitalWeight) ?? 0)
+        weightPopUp.toolTip = "How heavy the digital clock's Helvetica digits are"
+        weightLabel.alignment = .right
+
         ampmCheckbox.state = settings.usesAMPM ? .on : .off
         ampmCheckbox.toolTip = "Show 12-hour time with AM or PM. When off, the digital clock shows 24-hour time"
-        updateAMPMCheckbox()
+        updateDigitalOptions()
 
         configure(sizeSlider, value: settings.size, range: TempusSettings.sizeRange,
                   toolTip: "How large the clock is compared with your shortest screen")
@@ -49,6 +59,7 @@ final class ConfigureSheetController: NSObject {
         // columns keep both sliders the same length.
         let grid = NSGridView(views: [
             [label("Style:"), stylePopUp, NSGridCell.emptyContentView, NSGridCell.emptyContentView],
+            [weightLabel, weightPopUp, NSGridCell.emptyContentView, NSGridCell.emptyContentView],
             [NSGridCell.emptyContentView, ampmCheckbox, NSGridCell.emptyContentView, NSGridCell.emptyContentView],
             [label("Clock size:"), caption("Small"), sizeSlider, caption("Large")],
             [label("Speed:"), caption("Slow"), speedSlider, caption("Fast")],
@@ -59,14 +70,14 @@ final class ConfigureSheetController: NSObject {
         grid.rowAlignment = .firstBaseline
         grid.columnSpacing = 8
         grid.rowSpacing = 12
-        // The style menu and checkbox span the slider columns, starting at
-        // the left edge of the captions.
-        for row in 0...1 {
+        // The menus and checkbox span the slider columns, starting at the
+        // left edge of the captions.
+        for row in 0...2 {
             grid.mergeCells(inHorizontalRange: NSRange(location: 1, length: 3), verticalRange: NSRange(location: row, length: 1))
             grid.cell(atColumnIndex: 1, rowIndex: row).xPlacement = .leading
         }
         // Set the style choices apart from the sliders.
-        grid.row(at: 1).bottomPadding = 8
+        grid.row(at: 2).bottomPadding = 8
 
         let version = Bundle(for: Self.self).infoDictionary?["CFBundleShortVersionString"] as? String ?? ""
         let credit = NSTextField(labelWithString: "Tempus \(version)")
@@ -131,22 +142,38 @@ final class ConfigureSheetController: NSObject {
         }
     }
 
+    private static func title(for weight: DigitalWeight) -> String {
+        switch weight {
+        case .light: "Light"
+        case .regular: "Regular"
+        case .bold: "Bold"
+        }
+    }
+
     private var selectedStyle: ClockStyle {
         (stylePopUp.selectedItem?.representedObject as? String).flatMap(ClockStyle.init(rawValue:)) ?? .analog
     }
 
-    /// AM/PM applies only to the digital clock.
-    private func updateAMPMCheckbox() {
-        ampmCheckbox.isEnabled = selectedStyle == .digital
+    private var selectedWeight: DigitalWeight {
+        (weightPopUp.selectedItem?.representedObject as? String).flatMap(DigitalWeight.init(rawValue:)) ?? .light
+    }
+
+    /// Weight and AM/PM apply only to the digital clock.
+    private func updateDigitalOptions() {
+        let isDigital = selectedStyle == .digital
+        weightPopUp.isEnabled = isDigital
+        weightLabel.textColor = isDigital ? .labelColor : .disabledControlTextColor
+        ampmCheckbox.isEnabled = isDigital
     }
 
     @objc private func styleChanged(_ sender: Any?) {
-        updateAMPMCheckbox()
+        updateDigitalOptions()
     }
 
     @objc private func save(_ sender: Any?) {
         settings.style = selectedStyle
         settings.usesAMPM = ampmCheckbox.state == .on
+        settings.digitalWeight = selectedWeight
         settings.size = sizeSlider.doubleValue
         settings.speed = speedSlider.doubleValue
         onSave(settings)

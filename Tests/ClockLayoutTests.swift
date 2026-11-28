@@ -52,6 +52,18 @@ func digitalClockIsWiderWithAMPM() {
     #expect(twelve.halfSize.height == twentyFour.halfSize.height)
 }
 
+@Test(arguments: DigitalWeight.allCases)
+func everyWeightIsTheSameHeight(weight: DigitalWeight) {
+    var weighted = settings(style: .digital, usesAMPM: true)
+    weighted.digitalWeight = weight
+    let layout = ClockLayout(screens: screens, settings: weighted)
+    let light = ClockLayout(screens: screens, settings: settings(style: .digital, usesAMPM: true))
+    // The font size depends only on the size setting, so the digits are
+    // about the same height, and float at the same speed, in every weight.
+    #expect(abs(layout.halfSize.height - light.halfSize.height) < 0.5)
+    #expect(abs(layout.speed - light.speed) < 1e-9)
+}
+
 @Test(arguments: ClockStyle.allCases)
 func clockAlwaysFitsOnTheSmallestScreen(style: ClockStyle) {
     let narrow = [CGRect(x: 0, y: 0, width: 800, height: 1280)]

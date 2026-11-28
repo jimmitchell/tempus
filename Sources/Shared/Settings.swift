@@ -6,6 +6,21 @@ enum ClockStyle: String, CaseIterable, Sendable {
     case digital
 }
 
+/// The weight of Helvetica the digital clock uses.
+enum DigitalWeight: String, CaseIterable, Sendable {
+    case light
+    case regular
+    case bold
+
+    var fontName: String {
+        switch self {
+        case .light: "Helvetica-Light"
+        case .regular: "Helvetica"
+        case .bold: "Helvetica-Bold"
+        }
+    }
+}
+
 /// User-facing settings, stored in whatever `UserDefaults` the host provides
 /// (`ScreenSaverDefaults` in the saver, standard defaults in the preview app).
 struct TempusSettings: Equatable, Sendable {
@@ -16,6 +31,8 @@ struct TempusSettings: Equatable, Sendable {
     /// Whether the digital clock shows 12-hour time with AM or PM. When
     /// false, it shows 24-hour time.
     var usesAMPM = false
+    /// The digital clock's weight of Helvetica.
+    var digitalWeight = DigitalWeight.light
     /// Clock size as a fraction of the shortest screen's height: the analog
     /// clock's diameter, and the digital clock's height in proportion to it.
     var size: Double = 1.0 / 3.0
@@ -26,6 +43,7 @@ struct TempusSettings: Equatable, Sendable {
     private enum Key {
         static let style = "style"
         static let usesAMPM = "usesAMPM"
+        static let digitalWeight = "digitalWeight"
         static let size = "size"
         static let speed = "speed"
     }
@@ -39,6 +57,9 @@ struct TempusSettings: Equatable, Sendable {
         if let value = defaults.object(forKey: Key.usesAMPM) as? Bool {
             usesAMPM = value
         }
+        if let value = defaults.string(forKey: Key.digitalWeight), let weight = DigitalWeight(rawValue: value) {
+            digitalWeight = weight
+        }
         if let value = defaults.object(forKey: Key.size) as? Double {
             size = value.clamped(to: Self.sizeRange)
         }
@@ -50,6 +71,7 @@ struct TempusSettings: Equatable, Sendable {
     func save(to defaults: UserDefaults) {
         defaults.set(style.rawValue, forKey: Key.style)
         defaults.set(usesAMPM, forKey: Key.usesAMPM)
+        defaults.set(digitalWeight.rawValue, forKey: Key.digitalWeight)
         defaults.set(size, forKey: Key.size)
         defaults.set(speed, forKey: Key.speed)
         defaults.synchronize()
