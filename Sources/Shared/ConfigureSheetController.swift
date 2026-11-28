@@ -14,6 +14,10 @@ final class ConfigureSheetController: NSObject {
     private let ampmCheckbox = NSButton(checkboxWithTitle: "Use AM/PM", target: nil, action: nil)
     private let sizeSlider = NSSlider()
     private let speedSlider = NSSlider()
+    private let updateButton = NSButton(title: "", target: nil, action: nil)
+    private var update: UpdateChecker.Release?
+    private let currentVersion = Bundle(for: ConfigureSheetController.self)
+        .infoDictionary?["CFBundleShortVersionString"] as? String ?? ""
 
     init(settings: TempusSettings, onSave: @escaping (TempusSettings) -> Void) {
         self.settings = settings
@@ -26,6 +30,7 @@ final class ConfigureSheetController: NSObject {
         )
         super.init()
         buildContent()
+        checkForUpdate()
     }
 
     private func buildContent() {
@@ -79,8 +84,7 @@ final class ConfigureSheetController: NSObject {
         // Set the style choices apart from the sliders.
         grid.row(at: 2).bottomPadding = 8
 
-        let version = Bundle(for: Self.self).infoDictionary?["CFBundleShortVersionString"] as? String ?? ""
-        let credit = NSTextField(labelWithString: "Tempus \(version)")
+        let credit = NSTextField(labelWithString: "Tempus \(currentVersion)")
         credit.font = .systemFont(ofSize: NSFont.smallSystemFontSize)
         credit.textColor = .tertiaryLabelColor
 
@@ -90,8 +94,15 @@ final class ConfigureSheetController: NSObject {
         done.keyEquivalent = "\r"
         let spacer = NSView()
         spacer.setContentHuggingPriority(.defaultLow, for: .horizontal)
-        let footer = NSStackView(views: [credit, spacer, cancel, done])
+        // A link, shown only when a newer version is out.
+        updateButton.isBordered = false
+        updateButton.target = self
+        updateButton.action = #selector(openUpdate(_:))
+        updateButton.isHidden = true
+
+        let footer = NSStackView(views: [credit, updateButton, spacer, cancel, done])
         footer.spacing = 12
+        footer.setCustomSpacing(8, after: credit)
 
         let stack = NSStackView(views: [grid, footer])
         stack.orientation = .vertical
@@ -168,6 +179,33 @@ final class ConfigureSheetController: NSObject {
 
     @objc private func styleChanged(_ sender: Any?) {
         updateDigitalOptions()
+    }
+
+    // MARK: Updates
+
+    private func checkForUpdate() {
+        let currentVersion = currentVersion
+        Task { [weak self] in
+            guard let release = await UpdateChecker.newerRelease(than: currentVersion) else { return }
+            self?.show(release)
+        }
+    }
+
+    /// Offers `release` with a button that opens its download page.
+    func show(_ release: UpdateChecker.Release) {
+        update = release
+        updateButton.attributedTitle = NSAttributedString(string: "Version \(release.version) is available", attributes: [
+            .font: NSFont.systemFont(ofSize: NSFont.smallSystemFontSize),
+            .foregroundColor: NSColor.linkColor,
+        ])
+        updateButton.toolTip = "Open the download page for Tempus \(release.version)"
+        updateButton.setAccessibilityLabel("Tempus \(release.version) is available. Open the download page")
+        updateButton.isHidden = false
+    }
+
+    @objc private func openUpdate(_ sender: Any?) {
+        guard let url = update?.pageURL else { return }
+        NSWorkspace.shared.open(url)
     }
 
     @objc private func save(_ sender: Any?) {

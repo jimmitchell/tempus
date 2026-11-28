@@ -26,6 +26,14 @@ macOS 14 Sonoma or later and runs natively on Apple silicon and Intel Macs. To
 remove it, Control-click it in the screen saver list and choose
 **Delete "Tempus"**.
 
+### Updating
+
+Screen savers don't update themselves. When a newer version is out, the
+Options sheet shows a **Version x.y.z is available** link to the download;
+install it the same way, and it replaces the old one. To get an email for each
+new release, click **Watch › Custom › Releases** at the top of this page (you
+need a GitHub account).
+
 ## Options
 
 | Option | Choices |
@@ -35,6 +43,10 @@ remove it, Control-click it in the screen saver list and choose
 | Use AM/PM | Digital clock only. On: 12-hour time with AM or PM, such as 9:41:07 PM. Off: 24-hour time, such as 21:41:07 |
 | Clock size | From **Small** to **Large**. The analog clock defaults to a third of the height of your shortest display, and the digital clock is sized to match |
 | Speed | From **Slow** to **Fast**, measured in clock widths so the float looks the same at any size |
+
+Each time Options opens, it asks GitHub for the latest release. The request
+carries nothing but Tempus's version number, and the screen saver never checks
+while it's running.
 
 ## Features
 
@@ -149,11 +161,11 @@ preview="build/Debug/Tempus Preview.app/Contents/MacOS/Tempus Preview"
 | Path | Contents |
 | --- | --- |
 | `project.yml` | XcodeGen spec; generates `Tempus.xcodeproj` |
-| `Sources/Shared` | Analog and digital faces, path and bounces, layout, settings, clock view, Options sheet |
+| `Sources/Shared` | Analog and digital faces, path and bounces, layout, settings, clock view, Options sheet, update check |
 | `Resources/Saver` | Thumbnail for System Settings' screen saver list |
 | `Sources/Saver` | `ScreenSaverView` subclass |
 | `Sources/Preview` | Preview app, desktop layout view and snapshot mode |
-| `Tests` | Tests for the path, layout, digital time and settings |
+| `Tests` | Tests for the path, layout, digital time, settings and update check |
 | `scripts` | Build, install, test and release scripts |
 
 ### How the displays stay in step

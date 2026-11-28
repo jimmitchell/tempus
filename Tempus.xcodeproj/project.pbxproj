@@ -11,19 +11,23 @@
 		0FBB39E9722C4F09663872CF /* Drift.swift in Sources */ = {isa = PBXBuildFile; fileRef = EACB10E710AF0A2C083F10BB /* Drift.swift */; };
 		140D0038E529478822BAF74B /* ClockLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 395590A0D6B7A4538F584FB1 /* ClockLayout.swift */; };
 		14E62F52BBA1A370C0170F28 /* DriftTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C39A1C3DEE9DD30E1FEAC9E5 /* DriftTests.swift */; };
+		1F018E6A470B9720DB77D080 /* UpdateChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0B02D5726DDF2923B31B4BC /* UpdateChecker.swift */; };
 		2E1B155C3D7171E8A6EDD5E9 /* ClockMotion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C6FA95088D43F1026419112 /* ClockMotion.swift */; };
 		30C8C16ED0768858169F1DAA /* Settings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FFC9EB80D9771E7187AE594 /* Settings.swift */; };
 		3BBB593209847FEF13D0CFA3 /* DigitalFace.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74C26EC18A98EFD931C35D36 /* DigitalFace.swift */; };
 		3E3AEB1D79D0D79D406972FC /* thumbnail@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = AECA9D8F585FEC69207EF57F /* thumbnail@2x.png */; };
 		3E88DD268006134E9477C65B /* DigitalFace.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74C26EC18A98EFD931C35D36 /* DigitalFace.swift */; };
+		42B3CD9F3711DC1D041BFB3E /* UpdateChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0B02D5726DDF2923B31B4BC /* UpdateChecker.swift */; };
 		4CF8CE8503687B195FABEFA5 /* ClockLayoutTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A4372597C7802F60385E27E /* ClockLayoutTests.swift */; };
 		4EA2222C89E55BF876AB63F0 /* ConfigureSheetController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3B31C9A5ED9926BDD80CA6D /* ConfigureSheetController.swift */; };
 		578899EDD80A3250087376CB /* ClockView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D261F18F8691A2E95E4C0EA9 /* ClockView.swift */; };
+		59683BFEB42EB2CDA82BF5B3 /* UpdateChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0B02D5726DDF2923B31B4BC /* UpdateChecker.swift */; };
 		7585A7CD54CEA4D272934CA6 /* ClockLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 395590A0D6B7A4538F584FB1 /* ClockLayout.swift */; };
 		766D4A0E5B8F5E8FC6E757CC /* ClockMotion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C6FA95088D43F1026419112 /* ClockMotion.swift */; };
 		79910E1ACF473A896D9AF1EB /* ConfigureSheetController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3B31C9A5ED9926BDD80CA6D /* ConfigureSheetController.swift */; };
 		8890D694F78ABBE6D4EA6271 /* DigitalFace.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74C26EC18A98EFD931C35D36 /* DigitalFace.swift */; };
 		8CA0538E10483980B322EC04 /* Drift.swift in Sources */ = {isa = PBXBuildFile; fileRef = EACB10E710AF0A2C083F10BB /* Drift.swift */; };
+		949231F08AA2FAAD138E0C11 /* UpdateCheckerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7683E16FA7C8FE1DF30C4F8E /* UpdateCheckerTests.swift */; };
 		A1783C6E0711D376A41B6231 /* ClockView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D261F18F8691A2E95E4C0EA9 /* ClockView.swift */; };
 		A2B7AA8F32285A6E5F87E58D /* Settings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FFC9EB80D9771E7187AE594 /* Settings.swift */; };
 		AD3435CF1AFE848C0F285A74 /* SettingsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 485F5CBECDB0B52F2AC63565 /* SettingsTests.swift */; };
@@ -58,10 +62,12 @@
 		6ACCCFC2014AAF0B6281E86A /* TempusSaverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TempusSaverView.swift; sourceTree = "<group>"; };
 		6ECBA986A24C51CC2692F94D /* Tempus.bundle */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = Tempus.bundle; sourceTree = BUILT_PRODUCTS_DIR; };
 		74C26EC18A98EFD931C35D36 /* DigitalFace.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DigitalFace.swift; sourceTree = "<group>"; };
+		7683E16FA7C8FE1DF30C4F8E /* UpdateCheckerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateCheckerTests.swift; sourceTree = "<group>"; };
 		9868B61C4B66D604F2F7B2DE /* DesktopView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesktopView.swift; sourceTree = "<group>"; };
 		AECA9D8F585FEC69207EF57F /* thumbnail@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "thumbnail@2x.png"; sourceTree = "<group>"; };
 		C39A1C3DEE9DD30E1FEAC9E5 /* DriftTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DriftTests.swift; sourceTree = "<group>"; };
 		D261F18F8691A2E95E4C0EA9 /* ClockView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClockView.swift; sourceTree = "<group>"; };
+		E0B02D5726DDF2923B31B4BC /* UpdateChecker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateChecker.swift; sourceTree = "<group>"; };
 		EACB10E710AF0A2C083F10BB /* Drift.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Drift.swift; sourceTree = "<group>"; };
 		F3B31C9A5ED9926BDD80CA6D /* ConfigureSheetController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfigureSheetController.swift; sourceTree = "<group>"; };
 		FE75019F0AB9FEB69251425A /* Snapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Snapshot.swift; sourceTree = "<group>"; };
@@ -100,6 +106,7 @@
 				74C26EC18A98EFD931C35D36 /* DigitalFace.swift */,
 				EACB10E710AF0A2C083F10BB /* Drift.swift */,
 				0FFC9EB80D9771E7187AE594 /* Settings.swift */,
+				E0B02D5726DDF2923B31B4BC /* UpdateChecker.swift */,
 			);
 			path = Shared;
 			sourceTree = "<group>";
@@ -156,6 +163,7 @@
 				1A4372597C7802F60385E27E /* ClockLayoutTests.swift */,
 				C39A1C3DEE9DD30E1FEAC9E5 /* DriftTests.swift */,
 				485F5CBECDB0B52F2AC63565 /* SettingsTests.swift */,
+				7683E16FA7C8FE1DF30C4F8E /* UpdateCheckerTests.swift */,
 			);
 			path = Tests;
 			sourceTree = "<group>";
@@ -285,6 +293,7 @@
 				0FBB39E9722C4F09663872CF /* Drift.swift in Sources */,
 				30C8C16ED0768858169F1DAA /* Settings.swift in Sources */,
 				DD63BD09BCA89367672CD841 /* TempusSaverView.swift in Sources */,
+				42B3CD9F3711DC1D041BFB3E /* UpdateChecker.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -303,6 +312,7 @@
 				D9CDBE7F83538658736BC7A2 /* PreviewApp.swift in Sources */,
 				FBBB15237FFE878EF2BBAACE /* Settings.swift in Sources */,
 				CA8106E78CF71848501FCF47 /* Snapshot.swift in Sources */,
+				1F018E6A470B9720DB77D080 /* UpdateChecker.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -321,6 +331,8 @@
 				14E62F52BBA1A370C0170F28 /* DriftTests.swift in Sources */,
 				A2B7AA8F32285A6E5F87E58D /* Settings.swift in Sources */,
 				AD3435CF1AFE848C0F285A74 /* SettingsTests.swift in Sources */,
+				59683BFEB42EB2CDA82BF5B3 /* UpdateChecker.swift in Sources */,
+				949231F08AA2FAAD138E0C11 /* UpdateCheckerTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
